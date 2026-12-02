@@ -6,6 +6,7 @@ import MessageHead from "./message-head.component.js";
 import MessageFooter from "./message-footer.component.js";
 import MessageBody from "./message-body.component.js";
 import MessageBreadcrumbs from "./message-breadcrumbs.component.js";
+import MessageReactions from "./message-reactions.component.js";
 import { Writer } from "/src/writer";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -66,7 +67,6 @@ export default function Message(props) {
     }
     if (m?.parent?.id) {
       http.get(`/api/messages/${m.parent.id}`).then(p => {
-        console.log("parent: ", p);
         if (p) {
           setParent(p);
           if (!props.isChild) navigate(`/messages/${p.id}`);
@@ -342,6 +342,14 @@ export default function Message(props) {
                 isPublic={props?.isPublic}
                 isChild={props?.isChild}
               />
+
+              {props.message && !props.isPublic && api?.info?.allow_message_reactions && (
+                <Fragment>
+                  <MessageReactions messageId={props.message.id} />
+                  <div className="dot">&bull;</div>
+                </Fragment>
+              )}
+              
               <MessageFooter
                 author={author}
                 message={message}

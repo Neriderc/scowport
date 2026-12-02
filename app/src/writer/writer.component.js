@@ -159,7 +159,6 @@ export default function Writer(props) {
         type = "rich_text";
       }
     } catch {
-      console.log("test");
       type = "standard";
     }
     let msg = {
