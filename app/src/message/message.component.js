@@ -141,7 +141,6 @@ export default function Message(props) {
     if (event.detail.id == props.id) {
       setEdit(false);
       hydrateMessage(event.detail);
-      props.key = +Date.now();
     }
   };
 
@@ -306,7 +305,7 @@ export default function Message(props) {
   return (
     <Fragment>
       {!props?.isChild && !props?.isPublic && (
-        <MessageBreadcrumbs key={"message?.id"} message={message} />
+        <MessageBreadcrumbs message={message} />
       )}
       <div id={props.id} className={getComponentClass()}>
         {edit && displayWriter(props?.isChild)}

@@ -5,7 +5,6 @@ import { polyfill } from "mobile-drag-drop";
 import GLightbox from "glightbox";
 
 export default function MiniFile(props) {
-
   const [lightbox, setLightbox] = useState(null);
 
   const filePath = props.file.contentUrl ? `/files/${props.file.contentUrl}` : null;
@@ -116,27 +115,27 @@ export default function MiniFile(props) {
     return false;
   };
 
-  useEffect(() => {
-    if (
-      props.inWriter
-      && innerRef && innerRef.current
-    ) {
-      innerRef.current.addEventListener("dragstart", fileDragStart);
-      innerRef.current.addEventListener("dragend", fileDragEnd);
-      innerRef.current.addEventListener("dragover", fileDragOver);
-      innerRef.current.addEventListener("dragenter", fileDragEnter);
-      innerRef.current.addEventListener("dragleave", fileDragLeave);
-      innerRef.current.addEventListener("drop", fileDrop);
-      return () => {
-        innerRef.current.removeEventListener("dragstart", fileDragStart);
-        innerRef.current.removeEventListener("dragend", fileDragEnd);
-        innerRef.current.removeEventListener("dragover", fileDragOver);
-        innerRef.current.removeEventListener("dragenter", fileDragEnter);
-        innerRef.current.removeEventListener("dragleave", fileDragLeave);
-        innerRef.current.removeEventListener("drop", fileDrop);
-      };
+useEffect(() => {
+    const element = innerRef.current;
+
+    if (props.inWriter && element) {
+        element.addEventListener("dragstart", fileDragStart);
+        element.addEventListener("dragend", fileDragEnd);
+        element.addEventListener("dragover", fileDragOver);
+        element.addEventListener("dragenter", fileDragEnter);
+        element.addEventListener("dragleave", fileDragLeave);
+        element.addEventListener("drop", fileDrop);
+
+        return () => {
+            element.removeEventListener("dragstart", fileDragStart);
+            element.removeEventListener("dragend", fileDragEnd);
+            element.removeEventListener("dragover", fileDragOver);
+            element.removeEventListener("dragenter", fileDragEnter);
+            element.removeEventListener("dragleave", fileDragLeave);
+            element.removeEventListener("drop", fileDrop);
+        };
     }
-  }, [props.inWriter, props.file.status, props.file.id]);
+}, [props.inWriter, props.file.status, props.file.id]);
 
   switch (props.file.status) {
   case "loading":

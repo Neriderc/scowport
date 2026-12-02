@@ -48,8 +48,8 @@ class CreateGroup extends Component {
                             <input
                               type="text"
                               name="name"
-                              minlength="1"
-                              maxlength="128"
+                              minLength="1"
+                              maxLength="128"
                               placeholder={this.props.t("name_input")}
                               className="form-control"
                               required
