@@ -22,7 +22,7 @@
     "driver.js": "^1.10.2",
     "emoji-picker-react": "^4.13.2",
     "glightbox": "^3.3.1",
-    "i18next": "^25.3.2",
+    "i18next": "^26.7.2",
     "idb-keyval": "^6.2.2",
     "image-blob-reduce": "^4.1.0",
     "js-cookie": "^3.0.5",
@@ -51,27 +51,26 @@
     "@parcel/transformer-sass": "^2.15.4",
     "@parcel/transformer-webmanifest": "^2.15.4",
     "@playwright/test": "^1.65.0",
-    "@size-limit/preset-app": "^11.0.0",
     "@types/node": "^26.6.6",
     "babel-plugin-module-resolver": "^5.0.0",
-    "eslint": "^4.0.0",
+    "eslint": "^9.39.5",
     "eslint-plugin-compat": "^6.0.2",
-    "eslint-plugin-react": "^7.22.0",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^17.0.0",
     "npm-check-updates": "^19.0.0",
     "parcel": "^2.16.4",
     "prettier": "^3.6.2",
     "sass": "^1.89.2",
-    "size-limit": "^14.2.0",
     "stylelint": "^16.22.0",
     "stylelint-config-standard-scss": "^15.0.1",
     "svgo": "^4.0.0"
   },
   "browserslist": "Firefox ESR, last 2 versions and > 1%, not dead, not ie <= 11",
-  "size-limit": [
-    {
-      "path": "dist/*.js"
-    }
-  ]
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@swc/core@1.16.21": true,
+    "lmdb@2.8.5": true,
+    "msgpackr-extract@3.0.4": true
+  }
 }

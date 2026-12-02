@@ -27,8 +27,6 @@ module.exports = [
       "quotes": ["error", "double" ],
       "semi": ["error", "always" ],
       "no-unused-vars": "off",
-      'react/jsx-uses-react': 'error',
-      'react/jsx-uses-vars': 'error',
     }
   },
 ];

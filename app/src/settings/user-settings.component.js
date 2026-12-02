@@ -24,10 +24,10 @@ export default function UserSettings() {
     console.log(i18n.language);
     console.log(i18n.getResourceBundle(i18n.language, "translation"));
     console.log("Language:", i18n.language);
-  console.log("Resolved language:", i18n.resolvedLanguage);
-  console.log("Namespaces:", i18n.options.ns);
-  console.log("Default namespace:", i18n.options.defaultNS);
-  console.log("Resource store:", i18n.store.data);
+    console.log("Resolved language:", i18n.resolvedLanguage);
+    console.log("Namespaces:", i18n.options.ns);
+    console.log("Default namespace:", i18n.options.defaultNS);
+    console.log("Resource store:", i18n.store.data);
     event.preventDefault();
     if (await showConfirm({
       title: t("are_you_sure"),

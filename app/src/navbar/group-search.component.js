@@ -49,9 +49,9 @@ export default function GroupSearch(props) {
       <article id="group" className="justify-content-center d-flex">
         <div className="search-results-container container-fluid d-flex justify-content-center flex-wrap">
           {messages.length == 0 && !loaded && (
-              <div className="mt-5 spinner orange-spinner">
-                <div /><div /><div /><div /><div />
-              </div>
+            <div className="mt-5 spinner orange-spinner">
+              <div /><div /><div /><div /><div />
+            </div>
           )}
           {messages.length == 0 && loaded && (
             <p>{t("search_without_result")}</p>

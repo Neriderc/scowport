@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import Quill from "quill";
 import "quill/dist/quill.snow.css";
-import { Delta } from "quill";
+
+const Delta = Quill.import("delta");
 
 const toolbarOptions = [
   [{ header: [1, 2, 3, false] }],

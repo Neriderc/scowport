@@ -115,27 +115,27 @@ export default function MiniFile(props) {
     return false;
   };
 
-useEffect(() => {
+  useEffect(() => {
     const element = innerRef.current;
 
     if (props.inWriter && element) {
-        element.addEventListener("dragstart", fileDragStart);
-        element.addEventListener("dragend", fileDragEnd);
-        element.addEventListener("dragover", fileDragOver);
-        element.addEventListener("dragenter", fileDragEnter);
-        element.addEventListener("dragleave", fileDragLeave);
-        element.addEventListener("drop", fileDrop);
+      element.addEventListener("dragstart", fileDragStart);
+      element.addEventListener("dragend", fileDragEnd);
+      element.addEventListener("dragover", fileDragOver);
+      element.addEventListener("dragenter", fileDragEnter);
+      element.addEventListener("dragleave", fileDragLeave);
+      element.addEventListener("drop", fileDrop);
 
-        return () => {
-            element.removeEventListener("dragstart", fileDragStart);
-            element.removeEventListener("dragend", fileDragEnd);
-            element.removeEventListener("dragover", fileDragOver);
-            element.removeEventListener("dragenter", fileDragEnter);
-            element.removeEventListener("dragleave", fileDragLeave);
-            element.removeEventListener("drop", fileDrop);
-        };
+      return () => {
+        element.removeEventListener("dragstart", fileDragStart);
+        element.removeEventListener("dragend", fileDragEnd);
+        element.removeEventListener("dragover", fileDragOver);
+        element.removeEventListener("dragenter", fileDragEnter);
+        element.removeEventListener("dragleave", fileDragLeave);
+        element.removeEventListener("drop", fileDrop);
+      };
     }
-}, [props.inWriter, props.file.status, props.file.id]);
+  }, [props.inWriter, props.file.status, props.file.id]);
 
   switch (props.file.status) {
   case "loading":
