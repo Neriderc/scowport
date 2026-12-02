@@ -66,7 +66,11 @@ export default function Message(props) {
     }
     if (m?.parent?.id) {
       http.get(`/api/messages/${m.parent.id}`).then(p => {
-        if (p) setParent(p);
+        console.log("parent: ", p);
+        if (p) {
+          setParent(p);
+          if (!props.isChild) navigate(`/messages/${p.id}`);
+        }
       }).catch(() => null);
     }
     // delay loading of files a little bit
