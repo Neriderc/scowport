@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState, useReducer, useRef } from "react";
 import { useStore } from "@nanostores/react";
-import { http, router, util, notifications } from "/src/core";
+import { http, router, util, notifications, api } from "/src/core";
 import MessageChildren from "./message-children.component.js";
 import MessageHead from "./message-head.component.js";
 import MessageFooter from "./message-footer.component.js";
@@ -343,11 +343,11 @@ export default function Message(props) {
                 isChild={props?.isChild}
               />
 
-              {props.message && !props.isPublic && api?.info?.allow_message_reactions && (
-                <Fragment>
-                  <MessageReactions messageId={props.message.id} />
-                  <div className="dot">&bull;</div>
-                </Fragment>
+              {message && !props.isPublic && api?.info?.allow_message_reactions && (
+                <MessageReactions
+                  messageId={props.id}
+                  isChild={props?.isChild}
+                />
               )}
               
               <MessageFooter

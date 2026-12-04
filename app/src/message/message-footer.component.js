@@ -6,7 +6,6 @@ import { FaIcon } from "/src/misc";
 import { useTranslation } from "react-i18next";
 import { HumanTime } from "/src/pages";
 import { $bookmarks, addBookmark, removeBookmark } from "/src/store/bookmarks.js";
-import MessageReactions from "./message-reactions.component";
 
 export default function MessageFooter(props) {
 
@@ -17,12 +16,6 @@ export default function MessageFooter(props) {
   return (
     <div className="message-footer">
       <div className="infos">
-        {props.message && !props.isPublic && api?.info?.allow_message_reactions && (
-          <Fragment>
-            <MessageReactions messageId={props.message.id} />
-            <div className="dot">&bull;</div>
-          </Fragment>
-        )}
         {!props?.isPublic && props?.author && props?.author?.id === me.id && (
           <Fragment>
             <a

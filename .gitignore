@@ -19,21 +19,7 @@ __pycache__
 api/.php-cs-fixer.cache
 
 # PUBLIC
-/public/api/bundles/
-/public/thumbnails/
-/public/lang/
-/public/site.webmanifest
-/public/*.js
-/public/*.map
-/public/*.css
-/public/*.html
-/public/*.svg
-/public/*.png
-/public/*.jpg
-/public/*.ico
-/public/*.woff2
-/public/*.json
-/public/*.webmanifest
+/public/*
 
 # DEV/TESTING
 /dev/posting/posting.env

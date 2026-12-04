@@ -5,7 +5,6 @@
   padding: 1rem;
 
   a {
-    display: block;
     overflow: hidden;
 
     $gutter: 3px;
@@ -189,8 +188,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  word-wrap: break-word;
-  background-clip: border-box;
+  overflow-wrap: break-word;
   background-color: #fff;
   box-shadow: $material-shadow;
   transition: 2s;
@@ -332,19 +330,17 @@
       margin: 1rem 0;
     }
 
-    .card-miniature-loading {
-      background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
-      border-top-left-radius: 5px;
-      border-top-right-radius: 5px;
-      background-size: 200% 100%;
-      animation: 1s shine linear infinite;
-      height: 180px;
-    }
-
+    .card-miniature-loading,
     .message-preview-loading {
       background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
       background-size: 200% 100%;
       animation: 1s shine linear infinite;
+    }
+
+    .card-miniature-loading {
+      border-top-left-radius: 5px;
+      border-top-right-radius: 5px;
+      height: 180px;
     }
 
     .card-miniature {
@@ -372,7 +368,7 @@
       font-size: .9rem;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px;
-      word-wrap: break-word;
+      overflow-wrap: break-word;
       background: #fff;
     }
 
@@ -402,7 +398,8 @@
         height: 22px;
       }
 
-      .title, .children {
+      .title,
+      .children {
         font-size: 90%;
         color: $gray-600;
       }
@@ -431,8 +428,6 @@
 .reaction-emoji {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin: 2px;
   position: relative;
 }
 
@@ -488,7 +483,8 @@
   }
 }
 
-.file-placeholder, .message-placeholder {
+.file-placeholder,
+.message-placeholder {
   width: 100%;
   height: 320px;
   position: relative;
@@ -524,7 +520,6 @@
   }
 }
 
-
 @keyframes shine {
   to {
     background-position-x: -200%;
@@ -536,13 +531,11 @@
   .depth-2,
   .depth-3 {
     position: relative;
-  }
 
-  .child::before,
-  .depth-2::before,
-  .depth-3::before {
-    content: "";
-    border-left: 1px solid #f7a71b;
+    &::before {
+      content: "";
+      border-left: 1px solid #f7a71b;
+    }
   }
 
   .depth-2 {
@@ -552,4 +545,117 @@
   .depth-3 {
     margin-left: 4rem;
   }
+}
+
+.message-reactions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+
+  &.compact {
+    gap: 0.3rem;
+    margin: 0;
+    padding-bottom: 0.1rem;
+    background-color: #f5f5f5;
+  }
+}
+
+.reaction-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: 1rem;
+}
+
+.reaction-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 2rem;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--bs-dark);
+    background: var(--bs-primary-bg-subtle);
+  }
+
+  .reaction-emoji-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .reaction-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+/* Compact reaction overrides */
+.message-reactions.compact .reaction-list {
+  gap: 0.3rem;
+  margin-left: 0.25rem;
+}
+
+.message-reactions.compact .reaction-button {
+  min-height: 23px;
+  padding: 0.1rem 0.3rem;
+  gap: 0.25rem;
+  line-height: 1;
+
+  .reaction-emoji-icon {
+    font-size: 0.8rem;
+  }
+
+  .reaction-count {
+    font-size: 0.8rem;
+  }
+}
+
+.reaction-emoji.active .reaction-button {
+  border-color: var(--bs-primary);
+  background: var(--bs-tertiary-bg);
+
+  &:hover {
+    background: var(--bs-primary-bg-subtle);
+  }
+}
+
+.reaction-add {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+.reaction-selector {
+  position: relative;
+}
+
+.reaction-add-button {
+  color: var(--bs-secondary-color);
+  background: transparent;
+
+  &:hover {
+    background: transparent;
+  }
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+.reaction-picker {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 1000;
 }

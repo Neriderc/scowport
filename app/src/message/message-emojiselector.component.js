@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { http } from "/src/core";
 import { useTranslation } from "react-i18next";
+
 const EmojiPicker = lazy(() => import("emoji-picker-react"));
 
 export default function MessageEmojiSelector(props) {
@@ -10,9 +11,15 @@ export default function MessageEmojiSelector(props) {
 
   const handleEmojiClick = async (emoji) => {
     setShowPicker(false);
-    const response = await http.post(`/api/messages/${props.messageId}/reactions`, {
-      reaction: emoji.emoji,
-    }).catch(() => null);
+
+    const response = await http.post(
+      `/api/messages/${props.messageId}/reactions`,
+      { reaction: emoji.emoji }
+    ).catch(err => {
+      console.warn("Failed to add reaction:", err);
+      return null;
+    });
+
     if (response) props.updateReactions(response);
   };
 
@@ -23,7 +30,6 @@ export default function MessageEmojiSelector(props) {
   };
 
   useEffect(() => {
-    import("emoji-picker-react");
     if (showPicker) {
       document.addEventListener("mousedown", handleClickOutside);
     }
@@ -33,10 +39,20 @@ export default function MessageEmojiSelector(props) {
   }, [showPicker]);
 
   return (
-    <div ref={pickerRef} >
-      <div onClick={() => {if (EmojiPicker) setShowPicker(!showPicker);}}>{t("react")}</div>
+    <div className="reaction-selector" ref={pickerRef}>
+      <button
+        type="button"
+        className={`reaction-button reaction-add-button ${props.isChild ? "compact" : ""}`}
+        onClick={() => setShowPicker(!showPicker)}
+        aria-expanded={showPicker}
+        aria-label={t("react")}
+        title={t("react")}
+      >
+        ☺︎₊
+      </button>
+
       {showPicker && (
-        <div style={{ position: "absolute", zIndex: 1000 }}>
+        <div className="reaction-picker">
           <Suspense fallback={null}>
             <EmojiPicker
               onEmojiClick={handleEmojiClick}
