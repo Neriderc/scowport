@@ -1,5 +1,4 @@
-import { h } from "preact";
-import { useState, useEffect } from "preact/hooks";
+import React, { useEffect, useState } from "react";
 import { http } from "/src/core";
 import MessageEmojiSelector from "./message-emojiselector.component";
 import { useTranslation } from "react-i18next";
@@ -93,57 +92,62 @@ export default function MessageReactions(props) {
   };
 
   return (
-    <a className="d-flex action seamless-link font-size-90 capitalize react-link" >
-      {reactions.map(({ emoji, unified, count, users, currentUserReactionId }) => {
-        const name = emojiMap[unified];
-
-        const tooltipUserList =
-          users.slice(0, MAX_VISIBLE_USERS).join(", ") +
-          (users.length > MAX_VISIBLE_USERS
-            ? `\n${t("and_x_more", { count: `${users.length - MAX_VISIBLE_USERS}` })}...`
-            : "");
-
-        return (
-          <div
-            key={emoji}
-            className="reaction-emoji"
-            onMouseEnter={() => setHoveredReaction(emoji)}
-            onMouseLeave={() => setHoveredReaction(null)}
-          >
-            <span
-              style={{
-                opacity: hoveredReaction === emoji && currentUserReactionId ? 0.6 : 1,
-                transition: "opacity 0.2s ease-in-out",
-              }}
-              onClick={() => handleReactionClick(currentUserReactionId ?? "", emoji)}
-            >
-              {emoji}
-            </span>
-
-            <span className="reaction-count">{count}</span>
-
-            {hoveredReaction === emoji && (
-              <div className="reaction-tooltip">
-                <div className="reaction-title"><span className="reaction-tooltip-emoji">{emoji}</span> <span>{name}</span></div>
-                <hr className="reaction-hr" />
-                <div className="reaction-user-list">
-                  { tooltipUserList }
-                </div>
-              </div>
-            )}
-          </div>
-        );
-      })}
-
+    <div className={`message-reactions ${props.isChild ? "compact" : ""}`}>
       {reactions.length > 0 && (
-        <div className="dot">&bull;</div>
-      )}
+        <div className="reaction-list">
+          {reactions.map(({ emoji, unified, count, users, currentUserReactionId }) => {
+            const name = emojiMap[unified];
+            const isSelected = !!currentUserReactionId;
 
-      <MessageEmojiSelector
-        messageId={props?.messageId}
-        updateReactions={loadReactions}
-        languageData={emojiData}
-      />
-    </a>
+            const tooltipUserList =
+              users.slice(0, MAX_VISIBLE_USERS).join(", ") +
+              (users.length > MAX_VISIBLE_USERS
+                ? `\n${t("and_x_more", { count: `${users.length - MAX_VISIBLE_USERS}` })}...`
+                : "");
+
+            return (
+              <div
+                key={emoji}
+                className={`reaction-emoji ${isSelected ? "active" : ""}`}
+                onMouseEnter={() => setHoveredReaction(emoji)}
+                onMouseLeave={() => setHoveredReaction(null)}
+              >
+                <button
+                  type="button"
+                  className="reaction-button"
+                  aria-label={`${name || emoji}, ${count}`}
+                  aria-pressed={isSelected}
+                  onClick={() => handleReactionClick(currentUserReactionId ?? "", emoji)}
+                >
+                  <span className="reaction-emoji-icon">{emoji}</span>
+                  <span className="reaction-count">{count}</span>
+                </button>
+
+                {hoveredReaction === emoji && (
+                  <div className="reaction-tooltip">
+                    <div className="reaction-title">
+                      <span className="reaction-tooltip-emoji">{emoji}</span>
+                      <span className="ms-1">{name}</span>
+                    </div>
+                    <hr className="reaction-hr" />
+                    <div className="reaction-user-list">
+                      {tooltipUserList}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className="reaction-add">
+        <MessageEmojiSelector
+          messageId={props?.messageId}
+          updateReactions={loadReactions}
+          languageData={emojiData}
+          isChild={props.isChild}
+        />
+      </div>
+    </div>
   );
 }

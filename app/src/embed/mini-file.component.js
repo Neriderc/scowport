@@ -1,12 +1,10 @@
-import { h } from "preact";
-import { useState, useRef, useEffect } from "preact/hooks";
+import React, { useEffect, useState, useRef } from "react";
 import { util } from "/src/core";
 import { FaIcon } from "/src/misc";
 import { polyfill } from "mobile-drag-drop";
 import GLightbox from "glightbox";
 
 export default function MiniFile(props) {
-
   const [lightbox, setLightbox] = useState(null);
 
   const filePath = props.file.contentUrl ? `/files/${props.file.contentUrl}` : null;
@@ -118,23 +116,23 @@ export default function MiniFile(props) {
   };
 
   useEffect(() => {
-    if (
-      props.inWriter
-      && innerRef && innerRef.current
-    ) {
-      innerRef.current.addEventListener("dragstart", fileDragStart);
-      innerRef.current.addEventListener("dragend", fileDragEnd);
-      innerRef.current.addEventListener("dragover", fileDragOver);
-      innerRef.current.addEventListener("dragenter", fileDragEnter);
-      innerRef.current.addEventListener("dragleave", fileDragLeave);
-      innerRef.current.addEventListener("drop", fileDrop);
+    const element = innerRef.current;
+
+    if (props.inWriter && element) {
+      element.addEventListener("dragstart", fileDragStart);
+      element.addEventListener("dragend", fileDragEnd);
+      element.addEventListener("dragover", fileDragOver);
+      element.addEventListener("dragenter", fileDragEnter);
+      element.addEventListener("dragleave", fileDragLeave);
+      element.addEventListener("drop", fileDrop);
+
       return () => {
-        innerRef.current.removeEventListener("dragstart", fileDragStart);
-        innerRef.current.removeEventListener("dragend", fileDragEnd);
-        innerRef.current.removeEventListener("dragover", fileDragOver);
-        innerRef.current.removeEventListener("dragenter", fileDragEnter);
-        innerRef.current.removeEventListener("dragleave", fileDragLeave);
-        innerRef.current.removeEventListener("drop", fileDrop);
+        element.removeEventListener("dragstart", fileDragStart);
+        element.removeEventListener("dragend", fileDragEnd);
+        element.removeEventListener("dragover", fileDragOver);
+        element.removeEventListener("dragenter", fileDragEnter);
+        element.removeEventListener("dragleave", fileDragLeave);
+        element.removeEventListener("drop", fileDrop);
       };
     }
   }, [props.inWriter, props.file.status, props.file.id]);
@@ -142,23 +140,23 @@ export default function MiniFile(props) {
   switch (props.file.status) {
   case "loading":
     return (
-      <a class="file-embed file-loading rounded" id={props.file.id}>
-        <div class="miniature" />
+      <a className="file-embed file-loading rounded" id={props.file.id}>
+        <div className="miniature" />
       </a>
     );
   case "uploading":
   case "initial":
     return (
-      <a class="file-embed file-loading rounded" id={props.file.id}>
+      <a className="file-embed file-loading rounded" id={props.file.id}>
         <div
-          class="miniature video-raw"
-          style={`background-image:url("${util.crop(props.file.id, 160, 160)}")`}
+          className="miniature video-raw"
+          style={{ backgroundImage: `url("${util.crop(props.file.id, 160, 160)}")` }}
         />
-        <div class="spinner orange-spinner">
+        <div className="spinner orange-spinner">
           <div /><div /><div /><div /><div />
         </div>
         { props.file && props.file.progress > 0 && (
-          <div class="progress-bar">
+          <div className="progress-bar">
             <div style={{ width: `${props.file.progress}%` }} />
           </div>
         )}
@@ -182,13 +180,11 @@ export default function MiniFile(props) {
         >
           <div
             className={`miniature${props.file.removed ? " removed" : ""}`}
-            style={
-              `background-image:url("${util.crop(props.file.id, 160, 160)}")`
-            }
+            style={{ backgroundImage: `url("${util.crop(props.file.id, 160, 160)}")` }}
           />
           <div
-            class="remove-button"
-            style={props.file.removed ? "color:red" : ""}
+            className="remove-button"
+            style={props.file.removed ? { color: "red" } : undefined}
             onClick={e => props.toggleFile(e)}
           >
             <FaIcon family={"solid"} icon={"times"} />
@@ -203,20 +199,18 @@ export default function MiniFile(props) {
           draggable={!!props.inWriter}
           data-origin={util.toApp(filePath)}
           href={!props.inWriter ? util.toApp(filePath) : undefined}
-          class={`${!props.inWriter ? "glightbox ": ""}file-embed rounded`}
+          className={`${!props.inWriter ? "glightbox ": ""}file-embed rounded`}
           id={props.file.id}
           data-type="image"
           onClick={e => openLightbox(e)}
         >
           <div
             className={`miniature${props.file.removed ? " removed" : ""}`}
-            style={
-              `background-image:url("${util.crop(props.file.id, 160, 160)}")`
-            }
+            style={{ backgroundImage: `url("${util.crop(props.file.id, 160, 160)}")` }}
           />
           <div
-            class="remove-button"
-            style={props.file.removed ? "color:red" : ""}
+            className="remove-button"
+            style={props.file.removed ? { color: "red" } : undefined}
             onClick={e => props.toggleFile(e)}
           >
             <FaIcon family={"solid"} icon={"times"} />
@@ -234,19 +228,17 @@ export default function MiniFile(props) {
           data-srcset={`${util.thumbnail(props.file.id, 720)} 720w, ${util.thumbnail(props.file.id, 1366)} 1366w, ${util.thumbnail(props.file.id, 2048)} 2048w`}
           data-sizes="(max-width: 992px) 720px, (max-width: 1400px) 1366px, 2048px"
           href={!props.inWriter ? util.toApp(filePath) : undefined}
-          class={`${!props.inWriter ? "glightbox ": ""}file-embed rounded`}
+          className={`${!props.inWriter ? "glightbox ": ""}file-embed rounded`}
           id={props.file.id}
           onClick={e => openLightbox(e)}
         >
           <div
             className={`miniature${props.file.removed ? " removed" : ""}`}
-            style={
-              `background-image:url("${util.crop(props.file.id, 160, 160)}")`
-            }
+            style={{ backgroundImage: `url("${util.crop(props.file.id, 160, 160)}")` }}
           />
           <div
-            class="remove-button"
-            style={props.file.removed ? "color:red" : ""}
+            className="remove-button"
+            style={props.file.removed ? { color: "red" } : undefined}
             onClick={e => props.toggleFile(e)}
           >
             <FaIcon family={"solid"} icon={"times"} />

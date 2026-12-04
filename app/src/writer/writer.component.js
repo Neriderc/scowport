@@ -1,9 +1,8 @@
-import { h } from "preact";
+import React, { useEffect, useState, useRef } from "react";
 import { alert, http, util, me } from "/src/core";
 import { useTranslation } from "react-i18next";
 import { WritingWidget } from "/src/writer";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "preact/hooks";
 
 // trick from https://stackoverflow.com/a/53837442
 function useForceUpdate() {
@@ -26,12 +25,6 @@ export default function Writer(props) {
   // https://stackoverflow.com/a/60643670
   const currentFiles = useRef();
   currentFiles.current = files;
-
-  const setForm = (writerForm, files = [], title = "", text = "") => {
-    setFiles(files);
-    Array.from(writerForm.current.getElementsByClassName("title-input")).map(e => e.value = title);
-    editorRef.current.setText(text);
-  };
 
   const updateFile = (id, file) => {
     setFiles(currentFiles.current.map(f => f.id === id ? Object.assign(f, file) : f));
@@ -98,7 +91,7 @@ export default function Writer(props) {
 
   const putMessage = (msg, writerForm) => {
     http.put(`/api/messages/${props.messageId}`, msg).then(res => {
-      setForm(writerForm, [], "", "");
+      setFiles([]);
       setSending(false);
       if (!res) {
         alert.add(t("error_new_message"), "alert-danger");
@@ -146,7 +139,7 @@ export default function Writer(props) {
       } else {
         navigate(`/messages/${res.id}`);
       }
-      setForm(writerForm, [], "", "");
+      setFiles([]);
     }).catch(() => {
       setSending(false);
       alert.add(t("error_new_message"), "alert-danger");
