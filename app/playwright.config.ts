@@ -25,7 +25,7 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "html",
   globalSetup: require.resolve("./e2e/helpers/global-setup"),
-  timeout: 60_000,
+  timeout: 20_000,
   expect: {
     timeout: 10_000,
   },
