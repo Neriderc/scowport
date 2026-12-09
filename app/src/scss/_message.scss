@@ -211,6 +211,8 @@
   }
 
   &.child {
+    --child-message-background: whitesmoke;
+
     background-color: transparent;
     display: flex;
     box-shadow: none;
@@ -252,7 +254,7 @@
       box-shadow: none;
       position: relative;
       margin-top: 1rem;
-      background-color: whitesmoke;
+      background-color: var(--child-message-background);
       font-size: .9rem;
       line-height: 1.2rem;
 
@@ -280,6 +282,8 @@
     }
 
     @media (max-width: map.get($grid-breakpoints, "md")) {
+      --child-message-background: #fff;
+
       background-color: #fff;
       flex-direction: column;
       box-shadow: $material-shadow;
@@ -288,7 +292,7 @@
       margin-bottom: 1rem;
 
       .message-body {
-        background-color: #fff;
+        background-color: transparent;
         top: 0;
         box-shadow: none;
         max-width: 100%;
@@ -558,8 +562,11 @@
     gap: 0.3rem;
     margin: 0;
     padding-bottom: 0.1rem;
-    background-color: #f5f5f5;
   }
+}
+
+.message.child .message-reactions.compact {
+  background-color: var(--child-message-background);
 }
 
 .reaction-list {
