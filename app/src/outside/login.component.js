@@ -54,6 +54,7 @@ export default function Login() {
       setSending(false);
       if (res && res.api_key) {
         storage.set("apiKey", res.api_key).then(() => {
+          api.update();
           me.update().then(user => {
             navigate("/");
           });
