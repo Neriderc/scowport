@@ -31,19 +31,12 @@ Scowport is a web app for [Zusam](https://github.com/zusam/zusam). It started as
 
 ## Install
 
-Scowport is intended to be run alongside Zusam, as part of a Docker Compose stack. It also supports integration with Shlink for shorter invite URLs.
+Scowport is intended to be run alongside Zusam, as part of a Docker Compose stack. It also includes integration with Shlink for shorter invite URLs.
 
 To set up Scowport with all functions, first, copy the below example compose.yaml file. If you are already running Zusam, add the other services to your compose file, you should not need to adjust your Zusam service unless it is not called "zusam". Renaming the service is the easiest option, but you can adjust the Scowport environment variable ZUSAM_API_URL and the nginx config to keep the existing name (requires mapping the nginx config file in a volume to overwrite the one built with the image).
 
-```
-compose coming soon! See dev/compose.yaml in the meantime, but understand it's not designed for production use.
-```
 
-To prevent docker mounting issues, we need to create the Shlink servers file first:
-
-```
-mkdir shlink && touch servers.json
-```
+Copy the `compose.yaml` file and the `.env.example` file into a directory. Rename your copied `.env.example` to `.env` and edit in your domain, default username, initial password, default group name, and a password for shlink, the URL shortener used for enhanced invite links.
 
 Start the stack:
 
@@ -53,13 +46,7 @@ Now generate the Shlink API key:
 
 `docker exec -it shlink shlink api-key:generate`
 
-Copy the API key into a new file called `.env` created in the same directory as the compose file as below. If this file already exists, add the value to the existing file. Also add a password for the Shlink database to use, and if you have one, a geolite licence key (see Shlink docs, keys are free).
-
-```
-SHLINK_API_KEY=[API key here]
-SHLINK_DB_PASSWORD=[add randomly generated password here]
-SHLINK_GEOLITE_LICENSE_KEY=[geolite key here]
-```
+Copy the API key into the `.env` file. If you have one, add your geolite licence key (see [Shlink docs](https://getshlink.org/documentation/geolocating-visitors/#geolite2-license-key), keys are free).
 
 Recreate scowport to load the API key:
 `docker compose up -d scowport`

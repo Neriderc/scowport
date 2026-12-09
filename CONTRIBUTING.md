@@ -20,6 +20,12 @@ If you're new to contributing, see [this tutorial](https://github.com/firstcontr
 
 Check out the [Issues](https://github.com/Neriderc/scowport/issues) for things that need attention.
 
+The `/dev` directory contains a compose file for development. This includes the Shlink UI container. To prevent docker mounting issues, we need to create the Shlink servers file first:
+
+```
+mkdir shlink && touch shlink/servers.json
+```
+
 ### Pull requests
 
 Please target any pull requests to the `main` branch. 
